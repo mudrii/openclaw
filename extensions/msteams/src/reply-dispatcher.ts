@@ -58,6 +58,7 @@ export function createMSTeamsReplyDispatcher(params: {
   const prefixContext = createReplyPrefixContext({
     cfg: params.cfg,
     agentId: params.agentId,
+    channel: "msteams",
   });
   const chunkMode = core.channel.text.resolveChunkMode(params.cfg, "msteams");
 

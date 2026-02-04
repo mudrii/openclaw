@@ -39,7 +39,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
       const cfg: OpenClawConfig = {
         messages: { responsePrefix: "[Global] " },
         channels: {
-          whatsapp: { responsePrefix: "[WA] " } as any,
+          whatsapp: { responsePrefix: "[WA] " },
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "whatsapp" })).toBe("[WA] ");
@@ -49,7 +49,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
       const cfg: OpenClawConfig = {
         messages: { responsePrefix: "[Global] " },
         channels: {
-          whatsapp: {} as any,
+          whatsapp: {},
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "whatsapp" })).toBe("[Global] ");
@@ -59,7 +59,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
       const cfg: OpenClawConfig = {
         messages: { responsePrefix: "[Global] " },
         channels: {
-          telegram: { responsePrefix: "" } as any,
+          telegram: { responsePrefix: "" },
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "telegram" })).toBe("");
@@ -71,7 +71,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
           list: [{ id: "main", identity: { name: "MyBot" } }],
         },
         channels: {
-          whatsapp: { responsePrefix: "auto" } as any,
+          whatsapp: { responsePrefix: "auto" },
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "whatsapp" })).toBe("[MyBot]");
@@ -80,9 +80,9 @@ describe("resolveResponsePrefix with per-channel override", () => {
     it("different channels get different prefixes", () => {
       const cfg: OpenClawConfig = {
         channels: {
-          whatsapp: { responsePrefix: "[WA Bot] " } as any,
-          telegram: { responsePrefix: "" } as any,
-          discord: { responsePrefix: "🤖 " } as any,
+          whatsapp: { responsePrefix: "[WA Bot] " },
+          telegram: { responsePrefix: "" },
+          discord: { responsePrefix: "🤖 " },
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "whatsapp" })).toBe("[WA Bot] ");
@@ -93,7 +93,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
     it("returns undefined when channel not in config", () => {
       const cfg: OpenClawConfig = {
         channels: {
-          whatsapp: { responsePrefix: "[WA] " } as any,
+          whatsapp: { responsePrefix: "[WA] " },
         },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "telegram" })).toBeUndefined();
@@ -112,7 +112,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: { responsePrefix: "[Biz] " },
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -128,7 +128,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: {},
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -144,7 +144,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: {},
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -161,7 +161,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: { responsePrefix: "" },
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -179,7 +179,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: { responsePrefix: "auto" },
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -196,7 +196,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
               business: { responsePrefix: "[Biz] " },
               personal: { responsePrefix: "[Personal] " },
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -215,7 +215,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
             accounts: {
               business: { responsePrefix: "[Biz] " },
             },
-          } as any,
+          },
         },
       };
       expect(
@@ -239,8 +239,8 @@ describe("resolveResponsePrefix with per-channel override", () => {
             business: { responsePrefix: "[L1-Account] " },
             default: {},
           },
-        } as any,
-        telegram: {} as any,
+        },
+        telegram: {},
       },
     };
 
@@ -262,7 +262,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
 
     it("undefined: no prefix at any level", () => {
       const cfg: OpenClawConfig = {
-        channels: { telegram: {} as any },
+        channels: { telegram: {} },
       };
       expect(resolveResponsePrefix(cfg, "main", { channel: "telegram" })).toBeUndefined();
     });
@@ -275,7 +275,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
       const cfg: OpenClawConfig = {
         messages: { responsePrefix: "[Global] " },
         channels: {
-          whatsapp: { responsePrefix: "[WA] " } as any,
+          whatsapp: { responsePrefix: "[WA] " },
         },
       };
       const result = resolveEffectiveMessagesConfig(cfg, "main", {
@@ -288,7 +288,7 @@ describe("resolveResponsePrefix with per-channel override", () => {
       const cfg: OpenClawConfig = {
         messages: { responsePrefix: "[Global] " },
         channels: {
-          whatsapp: { responsePrefix: "[WA] " } as any,
+          whatsapp: { responsePrefix: "[WA] " },
         },
       };
       const result = resolveEffectiveMessagesConfig(cfg, "main");

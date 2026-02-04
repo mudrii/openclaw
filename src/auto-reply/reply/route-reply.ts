@@ -58,18 +58,14 @@ export async function routeReply(params: RouteReplyParams): Promise<RouteReplyRe
   const { payload, channel, to, accountId, threadId, cfg, abortSignal } = params;
 
   // Debug: `pnpm test src/auto-reply/reply/route-reply.test.ts`
-  const responsePrefix = params.sessionKey
-    ? resolveEffectiveMessagesConfig(
-        cfg,
-        resolveSessionAgentId({
-          sessionKey: params.sessionKey,
-          config: cfg,
-        }),
-        { channel: typeof channel === "string" ? channel : undefined, accountId },
-      ).responsePrefix
-    : cfg.messages?.responsePrefix === "auto"
-      ? undefined
-      : cfg.messages?.responsePrefix;
+  const channelStr = typeof channel === "string" ? channel : undefined;
+  const agentId = params.sessionKey
+    ? resolveSessionAgentId({ sessionKey: params.sessionKey, config: cfg })
+    : "main";
+  const responsePrefix = resolveEffectiveMessagesConfig(cfg, agentId, {
+    channel: channelStr,
+    accountId,
+  }).responsePrefix;
   const normalized = normalizeReplyPayload(payload, {
     responsePrefix,
   });
